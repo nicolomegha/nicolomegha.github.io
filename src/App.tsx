@@ -1,27 +1,16 @@
-import { Contact } from './components/Contact';
-import { Education } from './components/Education';
-import { Experience } from './components/Experience';
-import { Featured } from './components/Featured';
-import { Header } from './components/Header';
-import { Hero } from './components/Hero';
-import { Research } from './components/Research';
-import { Route } from './components/Route';
-import { Skills } from './components/Skills';
+import { lazy, Suspense, useMemo } from 'react';
+import { ClassicPage } from './ClassicPage';
+import { hasWebGL } from './world/webgl';
 
+const World = lazy(() => import('./world/World'));
+
+// Versione 3D (scrivania da esplorare) se il browser la regge; ?versione=testo apre la pagina classica.
 export function App() {
+  const textOnly = useMemo(() => new URLSearchParams(window.location.search).get('versione') === 'testo' || !hasWebGL(), []);
+  if (textOnly) return <ClassicPage />;
   return (
-    <>
-      <Header />
-      <main>
-        <Hero />
-        <Route />
-        <Featured />
-        <Research />
-        <Experience />
-        <Skills />
-        <Education />
-      </main>
-      <Contact />
-    </>
+    <Suspense fallback={<div className="loading" role="status">Preparo la scrivania…</div>}>
+      <World />
+    </Suspense>
   );
 }

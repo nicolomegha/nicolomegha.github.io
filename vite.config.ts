@@ -7,7 +7,8 @@ import react from '@vitejs/plugin-react';
 export default defineConfig({
   base: process.env.BASE_PATH ?? '/',
   plugins: [react()],
-  build: { sourcemap: false },
+  // three.js da solo pesa circa 700 kB: viene caricato a parte, solo nella versione 3D.
+  build: { sourcemap: false, chunkSizeWarningLimit: 1100 },
   test: {
     environment: 'jsdom',
     globals: true,

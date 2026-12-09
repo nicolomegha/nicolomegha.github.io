@@ -34,6 +34,7 @@ img{max-width:100%;display:block}
 .nav nav{display:flex;gap:4px;overflow-x:auto}
 .nav nav a{flex:none;text-decoration:none;padding:10px;border-radius:8px;font-size:15px;white-space:nowrap}
 .nav nav a:hover,.nav nav a:focus-visible{background:var(--tint);outline:none}
+.nav .to3d{flex:none;font-weight:600;font-size:15px;text-decoration:none;padding:8px 14px;border-radius:999px;background:var(--red);color:var(--onred)}
 @media(max-width:600px){.nav .wrap{gap:0;padding-block:6px}.nav nav{width:100%;margin-inline:-10px}}
 
 /* ---------- Apertura ---------- */

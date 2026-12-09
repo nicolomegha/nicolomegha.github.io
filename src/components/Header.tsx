@@ -1,4 +1,5 @@
 import { person, sections } from '../data/profile';
+import { hasWebGL } from '../world/webgl';
 
 export function Header() {
   return (
@@ -10,6 +11,7 @@ export function Header() {
             <a key={s.id} href={`#${s.id}`}>{s.label}</a>
           ))}
         </nav>
+        {hasWebGL() && <a className="to3d" href="./">Versione 3D</a>}
       </div>
     </header>
   );
