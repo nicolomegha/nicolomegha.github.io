@@ -6,14 +6,14 @@ test.describe('viaggio 3D', () => {
     page.on('pageerror', (e) => errors.push(String(e)));
     await page.goto('/');
     await expect(page.locator('.journey .stage canvas')).toBeVisible();
-    await expect(page.getByRole('status')).toHaveCount(0, { timeout: 60_000 });
+    await expect(page.locator('.journey.ready')).toHaveCount(1, { timeout: 60_000 });
     await expect(page.getByRole('heading', { level: 1 })).toContainText('Megha');
     expect(errors).toEqual([]);
   });
 
   test('la barra in basso porta ai contatti e segna la sezione attiva', async ({ page }) => {
     await page.goto('/');
-    await expect(page.getByRole('status')).toHaveCount(0, { timeout: 60_000 });
+    await expect(page.locator('.journey.ready')).toHaveCount(1, { timeout: 60_000 });
     const nav = page.getByRole('navigation', { name: 'Sezioni' });
     await nav.getByRole('link', { name: 'Contatti' }).click();
     await expect(page.locator('#contatti')).toBeInViewport();
@@ -23,7 +23,7 @@ test.describe('viaggio 3D', () => {
 
   test('il menu si apre e si chiude con Esc', async ({ page }) => {
     await page.goto('/');
-    await expect(page.getByRole('status')).toHaveCount(0, { timeout: 60_000 });
+    await expect(page.locator('.journey.ready')).toHaveCount(1, { timeout: 60_000 });
     await page.getByRole('button', { name: 'Apri il menu' }).click();
     await expect(page.getByRole('dialog', { name: 'Menu' })).toBeVisible();
     await page.keyboard.press('Escape');
@@ -32,57 +32,50 @@ test.describe('viaggio 3D', () => {
 
   test('nessuno scorrimento orizzontale', async ({ page }) => {
     await page.goto('/');
-    await expect(page.getByRole('status')).toHaveCount(0, { timeout: 60_000 });
+    await expect(page.locator('.journey.ready')).toHaveCount(1, { timeout: 60_000 });
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     expect(overflow).toBeLessThanOrEqual(0);
   });
 });
 
-test.describe('scrivania 3D', () => {
-  test('si apre con la scena, la presentazione e nessun errore', async ({ page }) => {
-    const errors: string[] = [];
-    page.on('pageerror', (e) => errors.push(String(e)));
-    await page.goto('/?versione=scrivania');
-    await expect(page.locator('.world canvas')).toBeVisible();
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Nicolò Megha');
-    await expect(page.getByRole('status')).toHaveCount(0, { timeout: 20_000 });
-    expect(errors).toEqual([]);
+test.describe('parti interattive', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('.journey.ready')).toHaveCount(1, { timeout: 60_000 });
   });
 
-  test('un oggetto apre il suo pannello, Esc torna alla scrivania', async ({ page }) => {
-    await page.goto('/?versione=scrivania');
-    await page.getByRole('navigation', { name: 'Oggetti della scrivania' }).getByRole('button', { name: 'Contatti' }).click();
-    await expect(page).toHaveURL(/#contatti$/);
-    const panel = page.getByRole('complementary');
-    await expect(panel.getByRole('link', { name: 'nico030702@gmail.com' })).toBeVisible();
-    await page.keyboard.press('Escape');
-    await expect(panel).toHaveCount(0);
+  test('la richiesta dal browser al database parte e avanza', async ({ page }) => {
+    await page.getByRole('button', { name: 'Cerca un prodotto' }).click();
+    await expect(page.locator('.flow-now')).toContainText('/8');
+    await expect(page.locator('.flow-now')).toContainText('8/8', { timeout: 25_000 });
   });
 
-  test('un link diretto apre subito la sezione', async ({ page }) => {
-    await page.goto('/?versione=scrivania#competenze');
-    await expect(page.getByRole('complementary').getByRole('heading', { level: 2, name: 'Competenze' })).toBeVisible();
-  });
-});
-
-test.describe('versione testo', () => {
-  test('si apre senza scorrimento orizzontale e con le immagini caricate', async ({ page }) => {
-    await page.goto('/?versione=testo');
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Nicolò Megha');
-    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
-    expect(overflow).toBeLessThanOrEqual(0);
-    const broken = await page.$$eval('img', (imgs) =>
-      imgs.filter((i) => { i.loading = 'eager'; return i.complete && i.naturalWidth === 0; }).map((i) => i.src));
-    expect(broken).toEqual([]);
+  test("un'area dello stack si apre e mostra tecnologie e dettagli", async ({ page }) => {
+    const backend = page.locator('.areas button', { hasText: 'Backend' });
+    await backend.click();
+    await expect(backend).toHaveAttribute('aria-expanded', 'true');
+    await expect(page.locator('#area-detail').getByText('Spring Boot', { exact: true })).toBeVisible();
+    await backend.click();
+    await expect(backend).toHaveAttribute('aria-expanded', 'false');
   });
 
-  test('il menu porta alle sezioni e il CV è raggiungibile', async ({ page, request }) => {
-    await page.goto('/?versione=testo');
-    await page.getByRole('link', { name: 'Contatti' }).click();
-    await expect(page.locator('#contatti')).toBeInViewport();
-    const cv = await page.getByRole('link', { name: 'Scarica il CV' }).getAttribute('href');
-    const res = await request.get(cv!);
-    expect(res.status()).toBe(200);
-    expect(res.headers()['content-type']).toContain('pdf');
+  test('come lavoro e deploy: scegliere una voce porta alla sua carta', async ({ page }) => {
+    const metodo = page.locator('#metodo');
+    await metodo.getByRole('button', { name: /^Sicurezza:/ }).click();
+    await expect(metodo.getByRole('button', { name: /^Sicurezza:/ })).toHaveAttribute('aria-current', 'step', { timeout: 10_000 });
+    await expect(metodo.locator('.show-detail')).toContainText('refresh token');
+    const rilasci = page.locator('#rilasci');
+    await rilasci.getByRole('button', { name: /Siti WordPress/ }).click();
+    await expect(rilasci.locator('.show-detail')).toContainText('ANIEF Puglia', { timeout: 10_000 });
+    await expect(rilasci.getByRole('link', { name: /aniefpuglia.it/ })).toBeVisible();
+    await rilasci.getByRole('button', { name: /Knowledge Graph/ }).click();
+    await expect(rilasci.locator('.show-detail')).toContainText('Obsidian', { timeout: 10_000 });
+  });
+
+  test('la linea del tempo mostra l\'esperienza scelta', async ({ page }) => {
+    await page.locator('.tl-rows button', { hasText: 'Shopify' }).click();
+    await expect(page.locator('.tl-card h3')).toHaveText('Shopify Developer');
+    await page.getByRole('button', { name: 'Esperienza successiva' }).click();
+    await expect(page.locator('.tl-card h3')).not.toHaveText('Shopify Developer');
   });
 });

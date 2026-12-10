@@ -1,10 +1,10 @@
 // Tutti i contenuti del sito in un unico posto: per aggiornare il portfolio di solito basta modificare questo file.
 
 export type Link = { label: string; href: string };
-export type Stop = { code: string; title: string; tools: string };
 export type Shot = { file: string; caption: string; alt: string };
 export type ResearchItem = { area: string; title: string; text: string; tags: string[] };
-export type Job = { period: string; role: string; place: string; text: string; current?: boolean };
+// from e to sono anno-mese (AAAA-MM); senza to l'esperienza è in corso. Servono alla linea del tempo.
+export type Job = { period: string; from: string; to?: string; role: string; place: string; text: string; current?: boolean };
 export type SkillGroup = { title: string; items: string[] };
 export type Degree = { grade: string; title: string; place: string };
 
@@ -12,7 +12,7 @@ export const person = {
   name: 'Nicolò Megha',
   role: 'Full Stack Developer',
   lead: "Costruisco applicazioni web dall'interfaccia al database. In Prisma S.r.l. lavoro in ricerca e sviluppo su progetti di AI, computer vision e cybersecurity.",
-  facts: ['Software Developer R&D in Prisma', 'ITS 110/110', 'Galatina, Lecce'],
+  facts: ['Software Developer R&D in Prisma', 'Galatina, Lecce'],
   photo: 'img/foto.webp',
   email: 'nico030702@gmail.com',
   area: 'Galatina, Lecce · disponibile anche da remoto',
@@ -22,14 +22,6 @@ export const person = {
     linkedin: { label: 'linkedin.com/in/nicolomegha', href: 'https://www.linkedin.com/in/nicolomegha' },
   } satisfies Record<string, Link>,
 };
-
-export const route: Stop[] = [
-  { code: 'UI', title: 'Interfaccia', tools: 'Figma, React 19, TypeScript, Tailwind CSS, PWA' },
-  { code: 'API', title: 'Backend', tools: 'Java 21, Spring Boot, Spring Security, JWT, REST' },
-  { code: 'DB', title: 'Dati', tools: 'PostgreSQL, MySQL, JPA / Hibernate, Flyway' },
-  { code: 'AI', title: 'Intelligenza', tools: 'LLM e RAG, modelli di visione, YOLO, agenti' },
-  { code: 'CI', title: 'Qualità e rilascio', tools: 'JUnit, Testcontainers, Playwright, Docker, GitHub Actions' },
-];
 
 export const featured = {
   kicker: 'Progetto personale · dal 2026',
@@ -54,6 +46,37 @@ export const featured = {
   ] as Shot[],
 };
 
+// "Come lavoro": le fasi del metodo, ognuna con i progetti in cui l'ho applicata davvero.
+export type Phase = { id: 'design' | 'build' | 'ai' | 'secure' | 'test' | 'ship'; tag: string; title: string; text: string; where: string[] };
+export const method = {
+  kicker: 'Come lavoro',
+  title: "Dall'idea al rilascio",
+  lead: 'Seguo un prodotto dal primo wireframe alla messa online. Ogni fase viene da un progetto su cui ho lavorato.',
+  phases: [
+    { id: 'design', tag: 'Progetto', title: 'Disegno prima di scrivere codice', text: 'Wireframe, mockup ad alta fedeltà e prototipi in Figma, pensati per chi userà lo strumento ogni giorno.', where: ['SIRIO · Quality Workstation', 'Vidyasoft · design system'] },
+    { id: 'build', tag: 'Sviluppo', title: 'Dal frontend al database', text: 'React 19 e TypeScript per l’interfaccia, Java 21 e Spring Boot 3 per le API REST, PostgreSQL con migrazioni Flyway.', where: ['FormaAI', 'Vidyasoft · flussi CRUD'] },
+    { id: 'ai', tag: 'AI', title: 'Integro l’AI dove serve davvero', text: 'LLM e modelli di visione con consenso esplicito e quote giornaliere, applicazioni RAG, agenti di sviluppo orchestrati con un revisore indipendente.', where: ['FormaAI · coach', 'Prisma · RAG e agenti'] },
+    { id: 'secure', tag: 'Sicurezza', title: 'Sicuro e rispettoso dei dati', text: 'Spring Security con JWT e refresh token a rotazione in cookie HttpOnly; privacy by design con consensi versionati, export e cancellazione.', where: ['FormaAI', 'AIRES · CVSS, EPSS, KEV'] },
+    { id: 'test', tag: 'Test', title: 'Testo mentre sviluppo', text: 'JUnit e Testcontainers sul backend, Vitest e Testing Library sui componenti, Playwright end-to-end; regression check dopo ogni correzione.', where: ['FormaAI', 'Prisma · app RAG'] },
+    { id: 'ship', tag: 'Rilascio', title: 'Rilascio automatico, poi manutenzione', text: 'CI su GitHub Actions e ambienti con Docker Compose; dopo il rilascio curo performance, sicurezza e SEO.', where: ['FormaAI · CI', 'EvolveLab · siti WordPress'] },
+  ] as Phase[],
+};
+
+// "Deploy": le cose che ho costruito e consegnato, una per contesto di lavoro.
+export type Release = { name: string; ctx: string; lines: string[]; stack: string[]; look: 'phone' | 'scan' | 'rag' | 'graph' | 'site'; links?: Link[] };
+export const releases = {
+  kicker: 'Deploy',
+  title: 'Cosa ho costruito',
+  lead: 'Prodotti, strumenti e siti consegnati tra ricerca, aziende e progetti miei.',
+  items: [
+    { name: 'FormaAI', ctx: 'Progetto personale · 2026', look: 'phone', lines: ['PWA installabile: diario, allenamento, check-in e coach AI', 'Da solo: database, API, interfaccia, test e CI', 'Notifiche Web Push implementate con la sola JDK'], stack: ['Java 21', 'Spring Boot', 'React 19', 'PostgreSQL'] },
+    { name: 'Quality Workstation', ctx: 'SIRIO · Prisma R&D · 2026', look: 'scan', lines: ['La postazione di revisione dopo l’ispezione robotica', 'Coda, difetti sulla scansione, esiti NDT, firma e storico', 'Per PC e tablet, dai wireframe ai mockup'], stack: ['Figma', 'UX/UI', 'Design system'] },
+    { name: 'App RAG', ctx: 'Prisma · 04–06/2026', look: 'rag', lines: ['Genera questionari partendo dai documenti aziendali', 'Dati, stati e feedback collegati al backend', 'Regression check dopo ogni correzione'], stack: ['React', 'TypeScript', 'RAG'] },
+    { name: 'Knowledge Graph Agent', ctx: 'Prisma R&D · 2026', look: 'graph', lines: ['Porta PDF, DOCX e Markdown in una knowledge base Obsidian', 'Verifica SHA-256 e tracciabilità delle evidenze', 'Agenti AI orchestrati con revisore indipendente'], stack: ['Python', 'Node.js', 'Agenti AI'] },
+    { name: 'Siti WordPress', ctx: 'EvolveLab · dal 2023', look: 'site', lines: ['Centro Studi EvolveLab: corsi, catalogo e rimando all’e-learning Moodle', 'ANIEF Puglia: notizie, servizi e formazione per la scuola', 'Child theme e plugin su misura in PHP, MySQL, SEO e performance'], stack: ['WordPress', 'PHP', 'MySQL'], links: [{ label: 'centrostudievolvelab.it', href: 'https://centrostudievolvelab.it' }, { label: 'aniefpuglia.it', href: 'https://aniefpuglia.it' }] },
+  ] as Release[],
+};
+
 export const research = {
   title: 'Ricerca e sviluppo in Prisma',
   intro: 'Dal 2026 lavoro nel team R&D di Prisma S.r.l. a Lecce, su progetti che uniscono sviluppo software, intelligenza artificiale e sicurezza.',
@@ -66,12 +89,12 @@ export const research = {
 };
 
 export const jobs: Job[] = [
-  { period: '10/2026 – oggi', role: 'Software Developer · R&D', place: 'Prisma S.r.l., Lecce', text: 'Sviluppo e analisi tecnica sui progetti SIRIO, AIRES e Knowledge Graph Agent; documentazione per i team R&D, Quality e Process.', current: true },
-  { period: '04 – 06/2026', role: 'Frontend Developer · app RAG', place: 'Prisma S.r.l., da remoto', text: "Interfaccia, integrazione con il backend e controlli di regressione su un'applicazione di AI generativa." },
-  { period: '01 – 04/2026', role: 'Shopify Developer', place: 'QCF Store', text: 'Sezioni Liquid personalizzate, una sezione Saldi dinamica senza ricarica della pagina, ottimizzazione di UX, SEO e funnel.' },
-  { period: '12/2025 – 06/2026', role: 'Social Media Manager e Graphic Designer', place: 'Freelance', text: 'Content strategy, piano editoriale, copywriting e visual coerenti con la brand identity.' },
-  { period: '01 – 07/2025', role: 'Frontend Developer Intern', place: 'Vidyasoft S.r.l., Lecce', text: 'UX/UI in Figma, React e TypeScript, API REST e flussi CRUD, backend in Java e Spring Boot, lavoro in team Agile.' },
-  { period: '09/2023 – oggi', role: 'Web Developer · WordPress', place: 'EvolveLab Education Training · oggi occasionale', text: 'Siti WordPress con temi e plugin in PHP, integrazioni API, e-commerce e LMS, MySQL, sicurezza e performance.', current: true },
+  { period: '10/2026 – oggi', from: '2026-10', role: 'Software Developer · R&D', place: 'Prisma S.r.l., Lecce', text: 'Sviluppo e analisi tecnica sui progetti SIRIO, AIRES e Knowledge Graph Agent; documentazione per i team R&D, Quality e Process.', current: true },
+  { period: '04 – 06/2026', from: '2026-04', to: '2026-06', role: 'Frontend Developer · app RAG', place: 'Prisma S.r.l., da remoto', text: "Interfaccia, integrazione con il backend e controlli di regressione su un'applicazione di AI generativa." },
+  { period: '01 – 04/2026', from: '2026-01', to: '2026-04', role: 'Shopify Developer', place: 'QCF Store', text: 'Sezioni Liquid personalizzate, una sezione Saldi dinamica senza ricarica della pagina, ottimizzazione di UX, SEO e funnel.' },
+  { period: '12/2025 – 06/2026', from: '2025-12', to: '2026-06', role: 'Social Media Manager e Graphic Designer', place: 'Freelance', text: 'Content strategy, piano editoriale, copywriting e visual coerenti con la brand identity.' },
+  { period: '01 – 07/2025', from: '2025-01', to: '2025-07', role: 'Frontend Developer Intern', place: 'Vidyasoft S.r.l., Lecce', text: 'UX/UI in Figma, React e TypeScript, API REST e flussi CRUD, backend in Java e Spring Boot, lavoro in team Agile.' },
+  { period: '09/2023 – oggi', from: '2023-09', role: 'Web Developer · WordPress', place: 'EvolveLab Education Training · oggi occasionale', text: 'Siti WordPress con temi e plugin in PHP, integrazioni API, e-commerce e LMS, MySQL, sicurezza e performance.', current: true },
 ];
 
 export const skills: SkillGroup[] = [
@@ -97,12 +120,3 @@ export const contact = {
   title: 'Lavoriamo insieme',
   text: 'Mi interessano ruoli full stack in contesti di ricerca e sviluppo, AI o prodotto. Scrivimi per una posizione, un progetto o anche solo per conoscerci.',
 };
-
-export const sections = [
-  { id: 'progetto', label: 'Progetti' },
-  { id: 'ricerca', label: 'Ricerca' },
-  { id: 'esperienza', label: 'Esperienza' },
-  { id: 'competenze', label: 'Competenze' },
-  { id: 'formazione', label: 'Formazione' },
-  { id: 'contatti', label: 'Contatti' },
-];

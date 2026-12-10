@@ -1,13 +1,12 @@
-import { useMemo } from 'react';
-import { AdditiveBlending, BackSide, BufferGeometry, CanvasTexture, Color, Float32BufferAttribute, PointsMaterial, ShaderMaterial } from 'three';
+import { BackSide, Color, ShaderMaterial } from 'three';
 
-// Cielo (nero → blu dell'atmosfera → nebulosa) e stelle.
+// Il fondo della scena: quasi nero, con un bagliore blu e vermiglio che cresce nei momenti forti (deploy, contatti).
 
 export function skyMaterial() {
   return new ShaderMaterial({
     uniforms: {
       uNavy: { value: 0 }, uNebula: { value: 0 }, uTime: { value: 0 },
-      uTop: { value: new Color('#0d1d4a') }, uLow: { value: new Color('#2f5296') },
+      uTop: { value: new Color('#070d22') }, uLow: { value: new Color('#16244a') },
       uA: { value: new Color('#3a1f6b') }, uB: { value: new Color('#0f4a52') }, uC: { value: new Color('#ff4a1c') },
     },
     vertexShader: /* glsl */ `varying vec3 vDir; void main(){ vDir = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
@@ -34,40 +33,4 @@ export function skyMaterial() {
       }`,
     side: BackSide, depthWrite: false,
   });
-}
-
-function dot() {
-  const c = document.createElement('canvas');
-  c.width = c.height = 64;
-  const g = c.getContext('2d')!;
-  const r = g.createRadialGradient(32, 32, 0, 32, 32, 32);
-  r.addColorStop(0, 'rgba(255,255,255,1)');
-  r.addColorStop(0.25, 'rgba(255,255,255,.7)');
-  r.addColorStop(1, 'rgba(255,255,255,0)');
-  g.fillStyle = r;
-  g.fillRect(0, 0, 64, 64);
-  return new CanvasTexture(c);
-}
-
-export function Stars({ count = 3500 }: { count?: number }) {
-  const [geo, mat] = useMemo(() => {
-    const pos: number[] = [];
-    const col: number[] = [];
-    const tint = [new Color('#ffffff'), new Color('#cfe0ff'), new Color('#ffd9c9')];
-    let seed = 7;
-    const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-    for (let i = 0; i < count; i++) {
-      const u = rnd() * 2 - 1, th = rnd() * Math.PI * 2, r = 45 + rnd() * 90;
-      const s = Math.sqrt(1 - u * u);
-      pos.push(r * s * Math.cos(th), r * u, r * s * Math.sin(th));
-      const c = tint[Math.floor(rnd() * 3)].clone().multiplyScalar(0.35 + rnd() * 0.65);
-      col.push(c.r, c.g, c.b);
-    }
-    const g = new BufferGeometry();
-    g.setAttribute('position', new Float32BufferAttribute(pos, 3));
-    g.setAttribute('color', new Float32BufferAttribute(col, 3));
-    const m = new PointsMaterial({ size: 0.55, map: dot(), vertexColors: true, transparent: true, depthWrite: false, blending: AdditiveBlending, sizeAttenuation: true });
-    return [g, m];
-  }, [count]);
-  return <points geometry={geo} material={mat} />;
 }
