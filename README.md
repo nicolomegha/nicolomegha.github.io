@@ -74,14 +74,7 @@ e2e/                   test Playwright
 - **Nuove schermate:** mettile in `public/img/` (WebP, circa 360×780) e aggiungile a `featured.shots`.
 - **Cambiare la regia:** quando compare ogni forma in `src/journey/keyframes.ts`, dove sta e com'è fatta in `src/journey/shapes.ts`, il codice scritto nell'editor in `src/journey/Editor.tsx`.
 
-## Pubblicazione su GitHub Pages
 
-1. Crea su GitHub il repository **`nicolomegha.github.io`** (pubblico, vuoto).
-2. Collega e invia:
-   ```powershell
-   git remote add origin https://github.com/nicolomegha/nicolomegha.github.io.git
-   git push -u origin main
-   ```
 3. Su GitHub: **Settings → Pages → Source: GitHub Actions**.
 
 Da quel momento ogni push su `main` esegue i test e pubblica il sito. Con un repository dal nome diverso (es. `portfolio`) il workflow pubblica in automatico nella sottocartella `/portfolio/`.
