@@ -1,8 +1,8 @@
 # Portfolio · Nicolò Megha
 
-**Sito personale di Nicolò Megha, Full Stack Developer, costruito come una scrivania 3D da esplorare.** Ogni oggetto apre una sezione: il monitor il progetto FormaAI, il telefono le schermate dell'app, il braccio robotico la ricerca in Prisma, i raccoglitori le esperienze, la bacheca le competenze, i diplomi la formazione, il biglietto da visita i contatti. La telecamera vola sull'oggetto e accanto si apre un pannello leggibile; ogni sezione ha un link diretto (es. `#contatti`).
+**Sito personale di Nicolò Megha, Full Stack Developer, raccontato come un lancio spaziale.** Una schermata di caricamento con il conto in percentuale, poi il razzo NM-01 in rampa: scorrendo parte il conto alla rovescia, il razzo decolla, attraversa i numeri del percorso e finisce in orbita attorno a un pianeta mentre scorrono competenze, progetti, esperienze e contatti. Una cornice da HUD e una barra a pillola in basso portano a ogni sezione (link diretti come `#contatti`).
 
-C'è anche una **versione testo** (`?versione=testo`), che si apre da sola sui browser senza WebGL.
+Ci sono altre due versioni: la **scrivania 3D** da esplorare in prima persona (`?versione=scrivania`) e la **versione testo** (`?versione=testo`), che si apre da sola sui browser senza WebGL.
 
 Online su **https://nicolomegha.github.io** (dopo la prima pubblicazione, vedi sotto).
 
@@ -30,14 +30,17 @@ npm run dev        # http://localhost:5173, si ricarica a ogni salvataggio
 | `npm test` | test dei contenuti e dei componenti (Vitest) |
 | `npm run build` | controllo dei tipi e build di produzione in `dist/` |
 | `npm run preview` | serve la build su http://localhost:4173 |
-| `npm run test:e2e` | test end-to-end su desktop e telefono, scrivania 3D compresa (Playwright, dopo `npm run build`; la prima volta `npx playwright install chromium`) |
+| `npm run test:e2e` | test end-to-end su desktop e telefono, viaggio e scrivania 3D compresi (Playwright, dopo `npm run build`; la prima volta `npx playwright install chromium`) |
 
 ## Struttura
 
 ```
 src/
   data/profile.ts      tutti i contenuti: profilo, progetti, esperienze, competenze, formazione
-  world/               la scrivania 3D
+  journey/             il viaggio 3D guidato dallo scroll (pagina principale)
+    keyframes.ts       la regia: dove stanno razzo, pianeta e camera a ogni tappa
+    Rocket.tsx, Planet.tsx, Space.tsx   razzo, pianeta e cielo, tutti procedurali
+  world/               la scrivania 3D (?versione=scrivania)
     places.ts          i luoghi: quale sezione apre ogni oggetto e dove va la telecamera
     Scene.tsx          stanza, scrivania e oggetti, fatti con forme semplici (nessun modello da scaricare)
     CameraRig.tsx      volo della telecamera e inquadratura accanto al pannello

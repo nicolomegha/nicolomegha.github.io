@@ -134,3 +134,4 @@ img{max-width:100%;display:block}
 .ct .btn:hover,.ct .btn:focus-visible{background:var(--onred);color:#fff}
 @media(max-width:760px){.ct .wrap{grid-template-columns:1fr}}
 footer{padding:22px max(5vw,16px);font-size:14px;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;border-top:1px solid var(--line)}
+.boot{position:fixed;inset:0;background:#000}
