@@ -15,7 +15,7 @@ export const person = {
   facts: ['Software Developer R&D in Prisma', 'Galatina, Lecce'],
   photo: 'img/foto.webp',
   email: 'nico030702@gmail.com',
-  area: 'Galatina, Lecce · disponibile anche da remoto',
+  area: 'Galatina, Lecce',
   cv: 'cv/CV-Nicolo-Megha.pdf',
   links: {
     github: { label: 'github.com/nicolomegha', href: 'https://github.com/nicolomegha' },
@@ -117,6 +117,5 @@ export const courses = ['React.js avanzato, TypeScript per React', 'Spring Boot 
 export const languages = 'Italiano madrelingua · Inglese B1';
 
 export const contact = {
-  title: 'Lavoriamo insieme',
-  text: 'Mi interessano ruoli full stack in contesti di ricerca e sviluppo, AI o prodotto. Scrivimi per una posizione, un progetto o anche solo per conoscerci.',
+  title: 'Contatti',
 };

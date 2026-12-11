@@ -277,7 +277,6 @@ export default function Journey() {
             <img src={asset(person.photo)} alt="" width={56} height={56} loading="lazy" />
             <p><b>{person.name}</b><span>{person.role} · {person.area}</span></p>
           </div>
-          <p data-reveal>{contact.text}</p>
           <a className="mail" href={`mailto:${person.email}`} data-reveal>{person.email}</a>
           <div className="j-acts" data-reveal>
             <a className="pill" href={person.links.linkedin.href} target="_blank" rel="noreferrer">LinkedIn</a>
